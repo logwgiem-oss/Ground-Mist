@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ground Mist RP",
+    "description": "Soft white-grey mist particle visuals.",
+    "uuid": "c4a7e193-5d82-4f6b-9a10-2e8c6d3f7b51",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e8b2c5d7-1a94-43f0-b6e1-7c9d2a5f8b30",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
