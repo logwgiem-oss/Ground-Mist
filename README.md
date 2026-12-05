@@ -1,28 +1,39 @@
 # Ground Mist
 
-A Minecraft Bedrock add-on that adds subtle, gently drifting white-grey mist close to nearby terrain.
+A Minecraft Bedrock / Education add-on prototype that renders soft, white-grey ground mist as animated translucent geometry. It does not use particle emitters or the vanilla fog system.
 
 ## Packs
 
-- **Ground Mist BP** — samples nearby terrain around each player and places the mist effect.
-- **Ground Mist RP** — defines the soft, translucent mist particle.
+- **Ground Mist BP** — defines a lightweight, non-colliding mist mesh entity and surface spawn rules.
+- **Ground Mist RP** — supplies the translucent mesh texture, geometry, render controller, and slow drift animation.
 
-## Behaviour
+## Intended behaviour
 
-- Runs continuously, day and night, without checking weather or biome.
-- Places mist around players and follows the local surface height, including elevated surfaces.
-- Uses a low particle count and slow upward drift for a light atmospheric haze.
-- Does not alter blocks, entities, player stats, or gameplay rules.
+- Mist patches spawn on world surfaces, including suitable elevated surfaces such as treetops.
+- Spawn rules have no biome, weather, or time-of-day filter, so the effect is eligible in every biome, day and night.
+- Each patch is a three-layer translucent mesh that gently shifts and rotates to suggest drifting mist.
+- The entity has no AI, gravity, or collision and does not change blocks, player stats, or world rules.
+- A surface density limit is used to keep the number of mesh entities bounded.
+
+## Important limitation
+
+Bedrock's natural entity spawning is probabilistic. This no-script approach avoids relying on the Script API, but it cannot guarantee that mist is continuously present at every location or instantly follows each player. The spawn engine may leave gaps or vary the local density. Minecraft Education compatibility and the visual result still need in-game testing.
 
 ## Installation
 
 1. Open the repository's **Actions** tab and select the latest **Package Minecraft Add-on** run.
 2. Download the **Ground-Mist-1.0.0** artifact and extract it.
-3. Open `Ground-Mist-BP.mcpack` and `Ground-Mist-RP.mcpack` with Minecraft Bedrock to import both packs.
+3. Open the two .mcpack files with Minecraft Education to import both packs.
 4. Activate **Ground Mist BP** and **Ground Mist RP** in the world's Behavior Packs and Resource Packs lists.
 
-The packaging workflow creates the two `.mcpack` files whenever changes are pushed to `main`. The Behavior Pack uses the stable `@minecraft/server` Script API dependency declared in its manifest.
+The packaging workflow creates the two .mcpack files whenever changes are pushed to main.
 
-## Notes
+## Quick visual check
 
-This repository contains the add-on source. It has been checked for JSON syntax and pack manifest consistency; it has not been tested inside Minecraft in this environment.
+With both packs active and cheats enabled, run the command: /summon groundmist:mist_patch ~ ~ ~
+
+This places one mesh patch at the command location so its appearance can be checked independently of natural spawning.
+
+## Testing status
+
+The pack files are structured and checked for JSON syntax, identifiers, manifest dependency consistency, and asset references. They have not been run inside Minecraft Education, so the actual rendering, natural spawn rate, and performance are not yet confirmed.

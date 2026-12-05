@@ -1,0 +1,26 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "groundmist:mist_patch",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/ground_mist"
+      },
+      "geometry": {
+        "default": "geometry.groundmist.patch"
+      },
+      "animations": {
+        "drift": "animation.groundmist.drift"
+      },
+      "scripts": {
+        "animate": ["drift"]
+      },
+      "render_controllers": [
+        "controller.render.groundmist"
+      ]
+    }
+  }
+}
