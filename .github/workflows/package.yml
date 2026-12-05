@@ -1,0 +1,28 @@
+name: Package Minecraft Add-on
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Package behavior and resource packs
+        run: |
+          cd "Ground Mist BP"
+          zip -r ../Ground-Mist-BP.mcpack .
+          cd ../"Ground Mist RP"
+          zip -r ../Ground-Mist-RP.mcpack .
+
+      - name: Upload .mcpack files
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ground-Mist-1.0.0
+          path: |
+            Ground-Mist-BP.mcpack
+            Ground-Mist-RP.mcpack
