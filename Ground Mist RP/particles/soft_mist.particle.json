@@ -4,7 +4,7 @@
     "description": {
       "identifier": "groundmist:soft_mist",
       "basic_render_parameters": {
-        "material": "particles_alpha",
+        "material": "particles_blend",
         "texture": "textures/particle/particles"
       }
     },
@@ -22,9 +22,9 @@
           0
         ],
         "direction": [
-          0,
-          0,
-          0
+          "math.random(-0.6, 0.6)",
+          "math.random(0.0, 0.15)",
+          "math.random(-0.6, 0.6)"
         ]
       },
       "minecraft:particle_lifetime_expression": {
@@ -59,12 +59,35 @@
         }
       },
       "minecraft:particle_appearance_tinting": {
-        "color": [
-          0.78,
-          0.8,
-          0.82,
-          0.2
-        ]
+        "color": {
+          "gradient": {
+            "0.0": [
+              0.78,
+              0.8,
+              0.82,
+              0
+            ],
+            "0.15": [
+              0.78,
+              0.8,
+              0.82,
+              0.2
+            ],
+            "0.75": [
+              0.78,
+              0.8,
+              0.82,
+              0.16
+            ],
+            "1.0": [
+              0.78,
+              0.8,
+              0.82,
+              0
+            ]
+          },
+          "interpolant": "variable.particle_age / variable.particle_lifetime"
+        }
       }
     }
   }
