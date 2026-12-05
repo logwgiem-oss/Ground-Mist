@@ -4,20 +4,36 @@
     "name": "Ground Mist BP",
     "description": "Adds lightweight, animated ground-mist mesh patches.",
     "uuid": "3a8e6c21-7f4b-4d91-a2c8-5e6f0b3d9a17",
-    "version": [1, 0, 0],
-    "min_engine_version": [1, 21, 0]
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
   },
   "modules": [
     {
       "type": "data",
       "uuid": "b71d4e92-6c35-4a8f-9d20-1e5b7c3a6f84",
-      "version": [1, 0, 0]
+      "version": [
+        1,
+        0,
+        1
+      ]
     }
   ],
   "dependencies": [
     {
       "uuid": "c4a7e193-5d82-4f6b-9a10-2e8c6d3f7b51",
-      "version": [1, 0, 0]
+      "version": [
+        1,
+        0,
+        1
+      ]
     }
   ]
 }
