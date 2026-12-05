@@ -1,7 +1,7 @@
 import { system, world } from "@minecraft/server";
 
 const PARTICLE_ID = "groundmist:soft_mist";
-const SAMPLE_COUNT = 7;
+const SAMPLE_COUNT = 8;
 const SAMPLE_RADIUS = 13;
 const SCAN_UP = 8;
 const SCAN_DOWN = 22;
@@ -41,4 +41,4 @@ system.runInterval(() => {
       }
     }
   }
-}, 10);
+}, 15);
