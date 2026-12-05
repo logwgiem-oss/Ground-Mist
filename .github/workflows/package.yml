@@ -18,11 +18,17 @@ jobs:
           zip -r ../Ground-Mist-BP.mcpack .
           cd ../"Ground Mist RP"
           zip -r ../Ground-Mist-RP.mcpack .
+          cd ..
+          mkdir -p mcaddon-bundle
+          cp Ground-Mist-BP.mcpack Ground-Mist-RP.mcpack mcaddon-bundle/
+          cd mcaddon-bundle
+          zip -r ../Ground-Mist.mcaddon .
 
-      - name: Upload .mcpack files
+      - name: Upload import-ready Minecraft files
         uses: actions/upload-artifact@v4
         with:
-          name: Ground-Mist-1.0.0
+          name: Ground-Mist-Import-Files
           path: |
+            Ground-Mist.mcaddon
             Ground-Mist-BP.mcpack
             Ground-Mist-RP.mcpack
