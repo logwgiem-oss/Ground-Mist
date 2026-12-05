@@ -16,9 +16,12 @@ A Minecraft Bedrock add-on that adds subtle, gently drifting white-grey mist clo
 
 ## Installation
 
-Import both packs into Minecraft Bedrock, then activate **Ground Mist BP** and **Ground Mist RP** in the world's Behavior Packs and Resource Packs lists.
+1. Open the repository's **Actions** tab and select the latest **Package Minecraft Add-on** run.
+2. Download the **Ground-Mist-1.0.0** artifact and extract it.
+3. Open `Ground-Mist-BP.mcpack` and `Ground-Mist-RP.mcpack` with Minecraft Bedrock to import both packs.
+4. Activate **Ground Mist BP** and **Ground Mist RP** in the world's Behavior Packs and Resource Packs lists.
 
-The Behavior Pack uses the stable `@minecraft/server` Script API dependency declared in its manifest.
+The packaging workflow creates the two `.mcpack` files whenever changes are pushed to `main`. The Behavior Pack uses the stable `@minecraft/server` Script API dependency declared in its manifest.
 
 ## Notes
 
