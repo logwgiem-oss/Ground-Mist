@@ -1,39 +1,33 @@
 # Ground Mist
 
-A Minecraft Bedrock / Education add-on prototype that renders soft, white-grey ground mist as animated translucent geometry. It does not use particle emitters or the vanilla fog system.
+A Minecraft Bedrock / Education resource-pack prototype. It now includes an optional soft distance-fog preset that can be activated with the Bedrock/Education `/fog` command. This is **view-distance fog**, not true ground-hugging volumetric mist.
 
 ## Packs
 
-- **Ground Mist BP** — defines a lightweight, non-colliding mist mesh entity and surface spawn rules.
-- **Ground Mist RP** — supplies the translucent mesh texture, geometry, render controller, and slow drift animation.
+- **Ground Mist RP** — includes the optional `groundmist:soft_haze` fog definition. It also contains an experimental translucent mesh asset set.
+- **Ground Mist BP** — contains the earlier experimental mist-patch entity and surface spawn rules. These are not required to use the fog preset.
 
-## Intended behaviour
+## Use the optional soft haze
 
-- Mist patches spawn on world surfaces, including suitable elevated surfaces such as treetops.
-- Spawn rules have no biome, weather, or time-of-day filter, so the effect is eligible in every biome, day and night.
-- Each patch is a three-layer translucent mesh that gently shifts and rotates to suggest drifting mist.
-- The entity has no AI, gravity, or collision and does not change blocks, player stats, or world rules.
-- A surface density limit is used to keep the number of mesh entities bounded.
+1. Import both packs and activate **Ground Mist RP** in the world's Resource Packs.
+2. Enable cheats in the world.
+3. In chat, run:
 
-## Important limitation
+   `/fog @a push groundmist:soft_haze groundmist`
 
-Bedrock's natural entity spawning is probabilistic. This no-script approach avoids relying on the Script API, but it cannot guarantee that mist is continuously present at every location or instantly follows each player. The spawn engine may leave gaps or vary the local density. Minecraft Education compatibility and the visual result still need in-game testing.
+4. To remove the effect, run:
+
+   `/fog @a remove groundmist`
+
+The fog preset uses a soft grey colour (`#C8CBCD`) and starts at 35% of the current render distance, reaching full opacity at 85%. It changes distance visibility across the view; it does not create a separate layer near the ground. The pack definition does not activate itself—you must run the command.
 
 ## Installation
 
 1. Open the repository's **Actions** tab and select the latest **Package Minecraft Add-on** run.
 2. Download the **Ground-Mist-1.0.0** artifact and extract it.
-3. Open the two .mcpack files with Minecraft Education to import both packs.
-4. Activate **Ground Mist BP** and **Ground Mist RP** in the world's Behavior Packs and Resource Packs lists.
-
-The packaging workflow creates the two .mcpack files whenever changes are pushed to main.
-
-## Quick visual check
-
-With both packs active and cheats enabled, run the command: /summon groundmist:mist_patch ~ ~ ~
-
-This places one mesh patch at the command location so its appearance can be checked independently of natural spawning.
+3. Open the .mcpack files with Minecraft Education to import the packs.
+4. Activate **Ground Mist RP** in the world's Resource Packs list. The BP is only needed for the experimental entity prototype.
 
 ## Testing status
 
-The pack files are structured and checked for JSON syntax, identifiers, manifest dependency consistency, and asset references. They have not been run inside Minecraft Education, so the actual rendering, natural spawn rate, and performance are not yet confirmed.
+The fog JSON follows the documented Bedrock fog format. The pack has not been tested in-game on Minecraft Education for iPhone, so check the appearance in a copy/test world first. Fog is global distance fog and cannot independently stay low around terrain while leaving the distant sky clear.
